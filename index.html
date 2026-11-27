@@ -151,6 +151,38 @@ h1,h2,h3{letter-spacing:-.02em}h1{font-weight:700}
 .kpi b,.mini b,.dt b,.num,.nav b,.pill,.brow .l span:last-child,td[style*="nowrap"]{font-family:var(--fm)!important;letter-spacing:-.02em}
 .kpi b,.mini b{font-weight:600!important}.pill{font-size:12px;letter-spacing:0}.nav b{font-weight:600}
 .gsearch,.search{font-family:var(--fm)!important;font-size:14px!important}
+/* ---------- charts ---------- */
+:root{--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);--s4:light-dark(#f2a600,#d28e05);--s5:light-dark(#ee7fac,#e24d8b);--s6:light-dark(#008a17,#0aac23);--s7:light-dark(#6a4ce2,#9887ef);--s8:light-dark(#ec4647,#eb6263);--sother:light-dark(#a3aba5,#5d665f);--grid:light-dark(#eceee9,#252a27)}
+.bignum{display:inline-block;font:600 clamp(44px,6vw,64px)/1 var(--fm);letter-spacing:-.04em;font-variant-numeric:tabular-nums}.bignum.sm{font-size:34px}
+.lc{position:relative;height:190px;margin:14px 6px 0 44px}
+.gl{position:absolute;left:0;right:0;border-top:1px solid var(--grid);pointer-events:none}.gl.z{border-top-color:var(--line)}
+.gl span{position:absolute;right:calc(100% + 8px);top:-8px;font:500 11px var(--fm);color:var(--mute);white-space:nowrap}
+.lc svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.lc .ln{fill:none;stroke:var(--g2);stroke-width:2;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.lc .ar{fill:color-mix(in srgb,var(--g) 16%,transparent)}
+.lc .hit{position:absolute;top:0;bottom:0}
+.lc .hit::before{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:1px dashed var(--mute);opacity:0}
+.lc .hit i{position:absolute;left:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--g2);box-shadow:0 0 0 2px var(--surface);opacity:0}
+.lc .hit:hover::before,.lc .hit:hover i{opacity:1}
+.xl{display:flex;justify-content:space-between;gap:8px;margin:6px 6px 0 44px;font:500 11px var(--fm);color:var(--mute)}
+.cc{position:relative;display:flex;align-items:flex-end;gap:10px;height:170px;margin:14px 0 0 44px}
+.cc .grp{flex:1;display:flex;align-items:flex-end;justify-content:center;gap:2px;height:100%;position:relative;z-index:1}
+.cc .col{flex:1;max-width:30px;border-radius:4px 4px 0 0;min-height:2px;background:var(--c,var(--g))}
+.cc .col.zero{min-height:0}.cc .col:hover{filter:brightness(1.12);outline:2px solid var(--surface)}
+.cx{display:flex;gap:10px;margin:6px 0 0 44px}.cx span{flex:1;text-align:center;font:500 11px var(--fm);color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stk{display:flex;gap:2px;height:26px;margin-top:12px}.stk i{display:block;height:100%;border-radius:4px;background:var(--c);min-width:3px}.stk i:hover{filter:brightness(1.12)}
+.lg{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:14px}.lg span{display:inline-flex;align-items:center;gap:7px}.lg span::before{content:"";width:11px;height:11px;border-radius:3px;background:var(--c);flex:none}.lg b{font:600 13px var(--fm)}
+.units{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}.units i{width:16px;height:16px;border-radius:50%;background:var(--c)}
+.tv{margin-top:10px}.tv summary{cursor:pointer;color:var(--mute);font-size:13px}.tv table{margin-top:6px;font-size:14px}
+.tip{position:fixed;left:0;top:0;z-index:95;pointer-events:none;background:#0e0f0f;color:#fff;font:500 13px/1.4 var(--fb);padding:7px 10px;border-radius:8px;max-width:300px;opacity:0;transition:opacity .12s;border:1px solid rgb(255 255 255/.14);box-shadow:0 8px 24px rgb(0 0 0/.25)}.tip.on{opacity:1}
+.av .c.all{box-shadow:inset 0 0 0 2px var(--ink)}
+.pick{display:flex;flex-wrap:wrap;gap:6px}.pk{min-height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:500 14px var(--fb);cursor:pointer;transition:background .2s,border-color .2s,color .2s}.pk small{color:var(--mute);font-size:11px}
+.pk[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}.pk[aria-pressed=true] small{color:rgb(255 255 255/.75)}
+@keyframes colIn{from{transform:scaleY(0)}}@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}@keyframes pop{from{transform:scale(0);opacity:0}}
+:is(.enter,.soft) .cc .col{animation:colIn .75s cubic-bezier(.2,.8,.2,1) both;transform-origin:bottom;animation-delay:calc(var(--i,0)*45ms + .1s)}
+:is(.enter,.soft) .lc svg{animation:wipe 1.2s cubic-bezier(.4,0,.2,1) .15s both}
+:is(.enter,.soft) .stk i{animation:grow 1s cubic-bezier(.2,.8,.2,1) .15s both}
+:is(.enter,.soft) .units i{animation:pop .5s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(min(var(--i),80)*16ms + .15s)}
 /* ---------- motion ---------- */
 @keyframes rise{from{opacity:0;transform:translateY(12px)}}
 @keyframes fade{from{opacity:0}}
@@ -203,6 +235,49 @@ input,select,textarea{transition:border-color .15s,box-shadow .15s}input:focus,s
 .lnk{all:unset;cursor:pointer;color:var(--g2);text-decoration:underline;text-underline-offset:3px}.lnk:focus-visible{outline:2px solid var(--g2)}
 @media(max-width:860px){.side-foot{display:block!important;padding:0 8px 10px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){.login,.lcard{animation:none!important}}
+
+/* ---------- logo assembly ---------- */
+.asm{position:relative;width:64px;aspect-ratio:172/196;isolation:isolate}
+.boot .asm{width:104px}
+.asm .pc{position:absolute;inset:0;width:100%;height:100%;display:block;will-change:transform}
+.asm .t{clip-path:polygon(50% 0,100% 24.6%,100% 25.6%,50% 50.8%,0 25.6%,0 24.6%)}
+.asm .l{clip-path:polygon(0 24.8%,50.6% 50.2%,50.6% 100%,0 75.4%)}
+.asm .r{clip-path:polygon(49.4% 50.2%,100% 24.8%,100% 75.4%,49.4% 100%)}
+.asm::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(105deg,transparent 38%,rgb(255 255 255/.7) 50%,transparent 62%) 160% 0/260% 100% no-repeat;-webkit-mask:var(--m) center/100% 100% no-repeat;mask:var(--m) center/100% 100% no-repeat;opacity:0}
+.asm .gear{position:absolute;left:-36%;top:-28%;width:172%;height:auto;aspect-ratio:1;color:var(--g);opacity:0;z-index:-1}
+.boot .asm .gear{color:#466e4f}
+.asm .bolt{position:absolute;width:7%;aspect-ratio:1;border-radius:50%;background:#8fbb98;box-shadow:0 0 10px #8fbb98;opacity:0;transform:translate(-50%,-50%);z-index:3}
+.asm .b1{left:50%;top:50.5%}.asm .b2{left:3%;top:25%}.asm .b3{left:97%;top:25%}
+@keyframes inT{0%{transform:translateY(-62%) rotate(-10deg);opacity:0}60%{opacity:1}100%{transform:none;opacity:1}}
+@keyframes inL{0%{transform:translate(-58%,34%) rotate(14deg);opacity:0}60%{opacity:1}100%{transform:none;opacity:1}}
+@keyframes inR{0%{transform:translate(58%,34%) rotate(-14deg);opacity:0}60%{opacity:1}100%{transform:none;opacity:1}}
+@keyframes clunk{0%,100%{transform:none}35%{transform:scale(1.07)}70%{transform:scale(.985)}}
+@keyframes shine{0%{opacity:1;background-position:160% 0}100%{opacity:1;background-position:-60% 0}}
+@keyframes bolt{0%{opacity:0;transform:translate(-50%,-50%) scale(0)}40%{opacity:1;transform:translate(-50%,-50%) scale(1.4)}100%{opacity:0;transform:translate(-50%,-50%) scale(.6)}}
+@keyframes gearIn{from{opacity:0;transform:rotate(-140deg) scale(.7)}to{opacity:.28;transform:none}}
+@keyframes gearSpin{to{transform:rotate(360deg)}}
+.asm.once .t{animation:inT .62s cubic-bezier(.3,1.45,.5,1) .1s both}
+.asm.once .l{animation:inL .62s cubic-bezier(.3,1.45,.5,1) .3s both}
+.asm.once .r{animation:inR .62s cubic-bezier(.3,1.45,.5,1) .5s both}
+.asm.once{animation:clunk .45s ease-out 1.08s both}
+.asm.once::after{animation:shine .9s ease-in-out 1.35s both}
+.asm.once .gear{animation:gearIn 1.3s cubic-bezier(.2,.8,.2,1) both}
+.asm.once .bolt{animation:bolt .5s ease-out both}.asm.once .b1{animation-delay:1.05s}.asm.once .b2{animation-delay:1.12s}.asm.once .b3{animation-delay:1.19s}
+@keyframes lT{0%{transform:translateY(-62%) rotate(-10deg);opacity:0;animation-timing-function:cubic-bezier(.3,1.45,.5,1)}22%,76%{transform:none;opacity:1;animation-timing-function:cubic-bezier(.5,0,.8,.4)}92%,100%{transform:translateY(-62%) rotate(-10deg);opacity:0}}
+@keyframes lL{0%{transform:translate(-58%,34%) rotate(14deg);opacity:0;animation-timing-function:cubic-bezier(.3,1.45,.5,1)}22%,76%{transform:none;opacity:1;animation-timing-function:cubic-bezier(.5,0,.8,.4)}92%,100%{transform:translate(-58%,34%) rotate(14deg);opacity:0}}
+@keyframes lR{0%{transform:translate(58%,34%) rotate(-14deg);opacity:0;animation-timing-function:cubic-bezier(.3,1.45,.5,1)}22%,76%{transform:none;opacity:1;animation-timing-function:cubic-bezier(.5,0,.8,.4)}92%,100%{transform:translate(58%,34%) rotate(-14deg);opacity:0}}
+@keyframes lShine{0%,40%{opacity:0;background-position:160% 0}42%{opacity:1;background-position:160% 0}62%{opacity:1;background-position:-60% 0}63%,100%{opacity:0}}
+@keyframes lBolt{0%,36%{opacity:0;transform:translate(-50%,-50%) scale(0)}42%{opacity:1;transform:translate(-50%,-50%) scale(1.4)}52%,100%{opacity:0;transform:translate(-50%,-50%) scale(.6)}}
+.asm.loop .t{animation:lT 2.8s 0s infinite both}.asm.loop .l{animation:lL 2.8s .14s infinite both}.asm.loop .r{animation:lR 2.8s .28s infinite both}
+.asm.loop::after{animation:lShine 2.8s infinite}
+.asm.loop .bolt{animation:lBolt 2.8s infinite both}.asm.loop .b2{animation-delay:.06s}.asm.loop .b3{animation-delay:.12s}
+.asm.loop .gear{opacity:.35;animation:gearSpin 9s linear infinite}
+.boot{position:fixed;inset:0;z-index:90;display:grid;place-content:center;justify-items:center;gap:30px;background:#0e0f0f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='104' height='120' viewBox='0 0 104 120'%3E%3Cg fill='none' stroke='%23466e4f' stroke-width='1.2' opacity='.35'%3E%3Cpath d='M52 0 104 30v60L52 120 0 90V30Z'/%3E%3Cpath d='M52 60V120M52 60 0 30M52 60l52-30'/%3E%3C/g%3E%3C/svg%3E") 0 0/104px 120px;transition:opacity .4s ease}
+.boot.gone{opacity:0;pointer-events:none}.boot[hidden]{display:none}
+.bootmsg{margin:0;font:600 12px var(--fm);letter-spacing:.14em;text-transform:uppercase;color:#8fbb98}
+.dots i{font-style:normal;animation:dot 1.2s infinite both}.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}@keyframes dot{0%,100%{opacity:.2}40%{opacity:1}}
+.lcard .asm{margin-bottom:4px}
+@media(prefers-reduced-motion:reduce){.asm *,.asm,.asm::after,.dots i{animation:none!important}.asm .gear{opacity:.25}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -212,7 +287,8 @@ input,select,textarea{transition:border-color .15s,box-shadow .15s}input:focus,s
   <div><div id="banner"></div><main id="main"></main></div>
 </div>
 <div id="modal"></div>
-<div id="login" class="login" hidden><div class="lcard"><img class="lg-l" src="mark.png" alt="" width="52"><img class="lg-d" src="mark-dark.png" alt="" width="52">
+<div id="boot" class="boot" role="status" aria-live="polite"><div class="asm loop" style="--m:url('mark-dark.png')" aria-hidden="true"><svg class="gear" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="6" stroke-dasharray="4.6 4.6"/><circle cx="50" cy="50" r="37.5" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="50" cy="50" r="48.5" fill="none" stroke="currentColor" stroke-width=".6" stroke-dasharray="1 3"/></svg><img class="pc t" src="mark-dark.png" alt=""><img class="pc l" src="mark-dark.png" alt=""><img class="pc r" src="mark-dark.png" alt=""><i class="bolt b1"></i><i class="bolt b2"></i><i class="bolt b3"></i></div><p class="bootmsg"><span id="bootmsg">Loading the hub</span><span class="dots"><i>.</i><i>.</i><i>.</i></span></p></div>
+<div id="login" class="login" hidden><div class="lcard"><div class="asm once lg-l" style="--m:url('mark.png')" aria-hidden="true"><svg class="gear" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="6" stroke-dasharray="4.6 4.6"/><circle cx="50" cy="50" r="37.5" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="50" cy="50" r="48.5" fill="none" stroke="currentColor" stroke-width=".6" stroke-dasharray="1 3"/></svg><img class="pc t" src="mark.png" alt=""><img class="pc l" src="mark.png" alt=""><img class="pc r" src="mark.png" alt=""><i class="bolt b1"></i><i class="bolt b2"></i><i class="bolt b3"></i></div><div class="asm once lg-d" style="--m:url('mark-dark.png')" aria-hidden="true"><svg class="gear" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="6" stroke-dasharray="4.6 4.6"/><circle cx="50" cy="50" r="37.5" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="50" cy="50" r="48.5" fill="none" stroke="currentColor" stroke-width=".6" stroke-dasharray="1 3"/></svg><img class="pc t" src="mark-dark.png" alt=""><img class="pc l" src="mark-dark.png" alt=""><img class="pc r" src="mark-dark.png" alt=""><i class="bolt b1"></i><i class="bolt b2"></i><i class="bolt b3"></i></div>
 <p class="leyebrow">Spartan Technical Consulting</p><h1>Ops Hub</h1><p class="meta" style="margin:6px 0 0">E-board sign in</p>
 <form id="lform" novalidate><label>Username<input id="lu" autocomplete="username" autocapitalize="none" spellcheck="false"></label><label>Passcode<input id="lp" type="password" autocomplete="current-password"></label><p class="err" id="lerr" role="alert"></p><button class="btn pri" id="lbtn" type="submit" style="width:100%;justify-content:center">Sign in</button></form>
 <p class="meta" style="margin:0">Forgot your passcode? Ask a hub admin to reset it.</p></div></div>
@@ -451,7 +527,7 @@ const pendList=()=>D.finance.filter(f=>f.type!=='Income'&&f.approval==='Requeste
 
 /* ---------- module extras ---------- */
 const EXTRA={
- finance:{top:()=>{const st=settings(),sem=st.semester?`${esc(st.semester)} · ${esc(fmtD(st.start))}–${esc(fmtD(st.end))}`:'All time (no semester set)',owed=owedList();
+ finance:{top:()=>financeViz()+(()=>{const st=settings(),sem=st.semester?`${esc(st.semester)} · ${esc(fmtD(st.start))}–${esc(fmtD(st.end))}`:'All time (no semester set)',owed=owedList();
   return`<div class="grid2" style="margin-bottom:34px"><div class="card"><div class="head" style="margin-bottom:6px"><h2>Budget vs. spent</h2>${canWrite?`<button class="btn sm" data-act="edit" data-m="settings" data-id="main">Set semester</button>`:''}</div><p class="meta" style="margin:0 0 8px">${sem}</p>${bvaHTML()}</div>
   <div class="card"><h2>Balance</h2><div class="grid2" style="gap:12px"><div><p style="font:700 32px var(--fh);margin:0">${money(balance())}</p><p class="meta" style="margin:2px 0 0">General club funds</p></div><div><p style="font:700 32px var(--fh);margin:0">${money(restricted())}</p><p class="meta" style="margin:2px 0 0">Event-restricted, in STC’s account</p></div></div>
   <p class="meta">Log the opening balance as an Income entry. Record grants and partner money under Funding sources, not as income, so restricted money stays separate.</p>
@@ -459,10 +535,10 @@ const EXTRA={
   <h3 style="margin-top:18px">Waiting for approval · ${money(pendList().reduce((s,f)=>s+num(f.amount),0))}</h3><ul class="att">${pendList().map(f=>`<li data-act="edit" data-m="finance" data-id="${esc(f.id)}"><span>${esc(f.item)}<br><span class="meta">${esc([memName(f.paidBy),evName(f.event)].filter(Boolean).join(' · ')||'Requested')}</span></span><span>${money(num(f.amount))}</span></li>`).join('')||'<li class="muted" style="cursor:default">No purchases waiting for approval.</li>'}</ul>
   <p class="meta">To ask before buying, log the expense with Spending approval set to Requested. It isn’t counted as spent until it’s approved.</p></div></div>
   <div class="head" style="margin-bottom:10px"><div><h2>Funding sources</h2><p class="lede" style="margin-top:4px">Grants, college funds, sponsor money and partner contributions. Tie one to an event and it can only be spent on that event.</p></div>${addBtn('funding','Funding source')}</div><div id="t-funding" style="margin-bottom:34px">${tableHTML('funding')}</div>
-  <div class="head" style="margin-bottom:10px"><h2>Semester budget lines</h2>${addBtn('budget','Budget line')}</div><div id="t-budget" style="margin-bottom:34px">${tableHTML('budget')}</div><h2 style="margin-bottom:10px">Ledger</h2>`}},
+  <div class="head" style="margin-bottom:10px"><h2>Semester budget lines</h2>${addBtn('budget','Budget line')}</div><div id="t-budget" style="margin-bottom:34px">${tableHTML('budget')}</div><h2 style="margin-bottom:10px">Ledger</h2>`})()},
  events:{tools:()=>`<div class="chips"><button class="chip ${U('events').mode!=='list'?'on':''}" data-act="evmode" data-v="cal">Calendar</button><button class="chip ${U('events').mode==='list'?'on':''}" data-act="evmode" data-v="list">List</button></div>`,
   body:()=>U('events').mode==='list'?tableHTML('events'):calHTML()},
- members:{after:()=>avHTML()},
+ members:{top:()=>membersViz(),after:()=>avHTML()},
  applicants:{top:()=>{const r=D.applicants.filter(a=>a.stage==='Accepted'&&!a.onboarded);return r.length?`<div class="card" style="margin-bottom:22px;border-left:4px solid var(--g)"><h2>Ready to onboard</h2><p class="meta" style="margin:-6px 0 8px">Onboarding adds them to Members as New cohort and creates their checklist from the “New member onboarding” process.</p><ul class="att">${r.map(a=>`<li style="cursor:default"><span><b>${esc(a.name)}</b><br><span class="meta">${esc([a.cohort,a.major].filter(Boolean).join(' · '))}</span></span>${canWrite?`<button class="btn sm pri" data-act="onboard" data-id="${esc(a.id)}">Onboard</button>`:''}</li>`).join('')}</ul></div>`:''}},
  handoff:{top:()=>{const rs=roleNames();return`<div class="head" style="margin-bottom:10px"><div><h2>Roles</h2><p class="lede" style="margin-top:4px">Each position’s page gathers its duties, processes, recurring tasks, open work and handoff notes: the transition kit for whoever holds it next.</p></div>${addBtn('roles','Role')}</div>
   <div class="notes" style="margin-bottom:34px">${rs.map(n=>{const hs=D.members.filter(m=>same(m.role,n)&&m.team!=='Alumni'),nn=D.handoff.filter(h=>same(h.role,n)).length,def=D.roles.find(r=>same(r.name,n));
@@ -483,24 +559,89 @@ function calHTML(){const u=U('events');const base=u.month?pd(u.month+'-01'):new 
 /* ---------- availability ---------- */
 const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],HRS=[...Array(14)].map((_,i)=>i+8);
 let avSet=null,avMem=null,avTimer=null,avPend=false;
-function avHTML(){const u=U('members'),mode=u.av||'all',ms=[...D.members].filter(m=>m.team!=='Alumni').sort((a,b)=>(a.name||'').localeCompare(b.name||''));
- const grp=ms.filter(m=>!u.at||m.team===u.at);let grid='';
- if(mode==='edit'){if(u.am!==avMem||!avPend){avMem=u.am;avSet=new Set(AV[u.am]||[])}}
- const cnt={};grp.forEach(m=>(AV[m.id]||[]).forEach(k=>{(cnt[k]=cnt[k]||[]).push(m.name||'')}));
- const tot=grp.filter(m=>(AV[m.id]||[]).length).length;
- grid=`<div class="av ${mode==='edit'&&u.am?'edit':''}" id="avgrid"><div></div>${DAYS.map(d=>`<div class="h">${d}</div>`).join('')}${HRS.map(h=>`<div class="t">${hr(h)}</div>${DAYS.map((_,d)=>{const k=d+'-'+h;
-  if(mode==='edit')return`<div class="c ${avSet&&avSet.has(k)?'on':''}" data-k="${k}"></div>`;
-  const n=(cnt[k]||[]).length;return`<div class="c heat" style="--p:${tot?n/tot:0}" title="${esc(DAYS[d]+' '+hr(h)+': '+(n?cnt[k].join(', '):'nobody free'))}"></div>`}).join('')}`).join('')}</div>`;
- const best=Object.entries(cnt).sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0],undefined,{numeric:true})).slice(0,5);
- return`<div class="sec"><div class="head" style="margin-bottom:12px"><div><h2>Weekly availability</h2><p class="lede">Each member marks the hours they’re usually free. The overlap view shows the best times to meet.</p></div>
- <div class="chips"><button class="chip ${mode==='all'?'on':''}" data-act="avmode" data-v="all">Overlap</button><button class="chip ${mode==='edit'?'on':''}" data-act="avmode" data-v="edit">Edit someone’s hours</button></div></div>
- ${!ms.length?`<div class="empty">Add members first, then mark availability here.</div>`:`<div class="grid2"><div>${mode==='edit'?`<label style="margin-bottom:12px">Editing hours for<select data-in="avMem"><option value="">Choose a member…</option>${ms.map(m=>`<option value="${esc(m.id)}" ${u.am===m.id?'selected':''}>${esc(m.name)}</option>`).join('')}</select></label>${u.am?`<p class="meta" style="margin:0 0 10px">Tap or drag across cells to mark free hours. Changes save automatically.</p>`:''}`
- :`<div class="chips" style="margin-bottom:12px"><button class="chip ${!u.at?'on':''}" data-act="avteam" data-v="">Everyone</button>${['E-board','Consultant','Analyst','New cohort'].map(t=>`<button class="chip ${u.at===t?'on':''}" data-act="avteam" data-v="${t}">${t}</button>`).join('')}</div>`}
- ${mode==='edit'&&!u.am?'':`<div class="scroll">${grid}</div>`}</div>
- <div class="card"><h2>Best times to meet</h2>${mode==='edit'?`<p class="meta">Switch to Overlap to see the best shared times.</p>`:best.length?`<ul class="att">${best.map(([k,n])=>{const[d,h]=k.split('-').map(Number);return`<li style="cursor:default"><b>${DAYS[d]} ${hr(h)}</b><span class="meta">${n.length} of ${tot} free</span></li>`}).join('')}</ul><p class="meta">Based on ${tot} member${tot===1?'':'s'} who have filled in their hours.</p>`:`<p class="meta">Nobody in this group has marked their hours yet.</p>`}</div></div>`}</div>`}
+const myMem=()=>(ACC&&ACC.member&&D.members.some(m=>m.id===ACC.member))?ACC.member:'';
+const dayHour=k=>{const[d,h]=String(k).split('-').map(Number);return DAYS[d]+' '+hr(h)};
+function avGrid(cell,edit){return`<div class="av ${edit?'edit':''}" id="avgrid"><div></div>${DAYS.map(d=>`<div class="h">${d}</div>`).join('')}${HRS.map(h=>`<div class="t">${hr(h)}</div>${DAYS.map((_,d)=>cell(d+'-'+h)).join('')}`).join('')}</div>`}
+function avHTML(){const u=U('members'),mode=u.av||'all',ms=[...D.members].filter(m=>m.team!=='Alumni').sort(byName),mine=myMem();
+ const head=`<div class="head" style="margin-bottom:12px"><div><h2>Weekly availability</h2><p class="lede">Everyone marks only their own free hours. Pick who needs to be in the meeting and the hub finds the times that work for them.</p></div>
+ <div class="chips"><button class="chip ${mode!=='edit'?'on':''}" data-act="avmode" data-v="all">Find a time</button><button class="chip ${mode==='edit'?'on':''}" data-act="avmode" data-v="edit">My hours</button></div></div>`;
+ if(!ms.length)return`<div class="sec">${head}<div class="empty">Add members first, then everyone can mark their hours here.</div></div>`;
+ if(mode==='edit'){
+  if(!mine)return`<div class="sec">${head}<div class="empty">Your login isn’t linked to a member record yet, so the hub doesn’t know whose hours to save. ${isAdmin()?'Link it on <a href="#access">Board access</a> with “Link record”.':'Ask a hub admin to link it on Board access.'}</div></div>`;
+  if(avMem!==mine||!avPend){avMem=mine;avSet=new Set(AV[mine]||[])}
+  const per=DAYS.map((d,i)=>[d,[...avSet].filter(k=>k.startsWith(i+'-')).length]),top=[...per].sort((a,b)=>b[1]-a[1])[0];
+  return`<div class="sec">${head}<div class="grid2"><div><p class="meta" style="margin:0 0 10px">Editing <b>${esc(memName(mine))}</b>’s hours. Tap or drag across cells to mark when you’re usually free. Changes save automatically.</p><div class="scroll">${avGrid(k=>`<div class="c ${avSet.has(k)?'on':''}" data-k="${k}"></div>`,true)}</div></div>
+  <div class="card"><h2>Your week</h2><p style="margin:0"><b class="bignum sm">${avSet.size}</b> <span class="meta">free hour${avSet.size===1?'':'s'} marked</span></p>${avSet.size?`<div style="margin-top:12px">${per.map(([d,n])=>`<div class="brow" data-tip="${esc(d+': '+n+' free hour'+(n===1?'':'s'))}"><div class="l"><span>${d}</span><span>${n}</span></div><div class="bar"><i style="width:${top[1]?n/top[1]*100:0}%"></i></div></div>`).join('')}</div>`:''}
+  <p class="meta">Only you can change your own hours. Everyone else sees them only as part of the overlap.</p></div></div></div>`}
+ if(!u.pp)u.pp=new Set(ms.map(m=>m.id));
+ const sel=ms.filter(m=>u.pp.has(m.id)),filled=sel.filter(m=>(AV[m.id]||[]).length),missing=sel.filter(m=>!(AV[m.id]||[]).length),tot=filled.length;
+ const free={};filled.forEach(m=>(AV[m.id]||[]).forEach(k=>{(free[k]=free[k]||[]).push(m)}));
+ const grid=avGrid(k=>{const f=free[k]||[],n=f.length,out=filled.filter(m=>!f.includes(m));return`<div class="c heat${tot&&n===tot?' all':''}" style="--p:${tot?n/tot:0}" data-tip="${esc(dayHour(k)+' · '+(n?`${n} of ${tot} free`+(out.length?` · not free: ${out.map(m=>m.name).join(', ')}`:' · everyone'):'nobody free'))}"></div>`});
+ const best=Object.entries(free).sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0],undefined,{numeric:true})).slice(0,6),allFree=Object.values(free).filter(f=>tot&&f.length===tot).length;
+ const groups=['E-board','Consultant','Analyst','New cohort'].filter(g=>ms.some(m=>m.team===g));
+ return`<div class="sec">${head}
+ <div class="card" style="margin-bottom:16px"><div class="tools" style="margin-bottom:10px"><b style="margin-right:4px">Who needs to be there?</b><button class="btn sm" data-act="avset" data-v="all">Everyone</button>${groups.map(g=>`<button class="btn sm" data-act="avset" data-v="${esc(g)}">${esc(g)}</button>`).join('')}${mine?`<button class="btn sm" data-act="avset" data-v="me">Just me</button>`:''}<button class="btn sm" data-act="avset" data-v="none">Clear</button><span class="meta" style="margin-left:auto">${sel.length} picked</span></div>
+ <div class="pick">${ms.map(m=>`<button class="pk" data-act="avpick" data-id="${esc(m.id)}" aria-pressed="${u.pp.has(m.id)}">${esc(m.name)}${(AV[m.id]||[]).length?'':' <small>no hours</small>'}</button>`).join('')}</div></div>
+ <div class="grid2"><div><div class="scroll">${grid}</div><div class="lg" style="margin-top:10px"><span style="--c:var(--panel)">Nobody free</span><span style="--c:color-mix(in srgb,var(--g) 50%,var(--panel))">Some free</span><span style="--c:var(--g)">Everyone picked is free</span></div></div>
+ <div class="card"><h2>Best times</h2>${!sel.length?`<p class="meta">Pick at least one person above.</p>`:!tot?`<p class="meta">None of the people you picked have marked their hours yet.</p>`:`<p class="meta" style="margin:-6px 0 6px">${allFree?`<b style="color:var(--ok)">${allFree} hour${allFree===1?'':'s'}</b> when all ${tot} are free`:`No hour works for all ${tot}. These come closest.`}</p>
+ <ul class="att">${best.map(([k,f])=>{const out=filled.filter(m=>!f.includes(m));return`<li style="cursor:default"><span><b>${esc(dayHour(k))}</b>${out.length?`<br><span class="meta">Missing: ${esc(out.map(m=>m.name).join(', '))}</span>`:''}</span><span class="${f.length===tot?'pill ok':'meta'}" style="align-self:flex-start">${f.length} of ${tot}</span></li>`}).join('')}</ul>`}
+ ${missing.length?`<p class="meta">${missing.length} picked ${missing.length===1?'person hasn’t':'people haven’t'} marked hours yet, so they aren’t counted: ${esc(missing.map(m=>m.name).join(', '))}.</p>`:''}</div></div></div>`}
 function avPaint(c,on){if(!avSet)return;const k=c.dataset.k;on?avSet.add(k):avSet.delete(k);c.classList.toggle('on',on)}
 function avSave(){if(!avMem||!guard())return;avPend=true;clearTimeout(avTimer);const mid=avMem,slots=[...avSet];
  avTimer=setTimeout(async()=>{try{await db.collection('availability').doc(mid).set({slots,updatedAt:new Date().toISOString()});AV[mid]=slots}catch(e){writeErr(e)}avPend=false},700)}
+
+/* ---------- charts ---------- */
+const SER=['var(--s1)','var(--s2)','var(--s3)','var(--s4)','var(--s5)','var(--s6)','var(--s7)','var(--s8)'];
+const GRPC={'E-board':'var(--s1)','Consultant':'var(--s2)','Analyst':'var(--s3)','New cohort':'var(--s4)'};
+const niceMax=v=>{if(!(v>0))return 1;const p=Math.pow(10,Math.floor(Math.log10(v))),n=v/p;return(n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10)*p};
+const kmoney=n=>(n<0?'−':'')+'$'+(Math.abs(n)>=1000?(Math.abs(n)/1000).toFixed(Math.abs(n)>=10000?0:1).replace(/\.0$/,'')+'k':Math.round(Math.abs(n)));
+const intf=n=>String(Math.round(n));
+const tableView=(hd,rows)=>`<details class="tv"><summary>Show as table</summary><table><thead><tr>${hd.map((h,i)=>`<th class="${i?'num':''}">${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>`<td class="${i?'num':''}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></details>`;
+function lineChart(pts,fmt,tipf){if(pts.length<2)return'';
+ const t0=pd(pts[0].t).getTime(),t1=pd(pts[pts.length-1].t).getTime(),span=Math.max(1,t1-t0),ys=pts.map(p=>p.y);
+ const hi=Math.max(0,...ys)>0?niceMax(Math.max(...ys)):0,lo=Math.min(0,...ys)<0?-niceMax(-Math.min(...ys)):0,rg=(hi-lo)||1;
+ const X=p=>(pd(p.t).getTime()-t0)/span*100,Y=v=>100-(v-lo)/rg*100,b=Y(Math.max(lo,Math.min(0,hi)));
+ const d=pts.map((p,i)=>(i?'L':'M')+X(p).toFixed(2)+' '+Y(p.y).toFixed(2)).join(' ');
+ const lines=[...new Set([lo,lo<0?0:(lo+hi)/2,hi])].filter(v=>fmt!==intf||Number.isInteger(v)).map(v=>`<div class="gl ${v===0?'z':''}" style="bottom:${(v-lo)/rg*100}%"><span>${esc(fmt(v))}</span></div>`).join('');
+ const w=Math.max(3,Math.min(20,100/pts.length));
+ return`<div class="lc">${lines}<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="ar" d="${d} L${X(pts[pts.length-1]).toFixed(2)} ${b} L0 ${b} Z"/><path class="ln" d="${d}"/></svg>${pts.map(p=>`<div class="hit" style="left:calc(${X(p)}% - ${w/2}%);width:${w}%" data-tip="${esc(tipf(p))}"><i style="top:${Y(p.y)}%"></i></div>`).join('')}</div>
+ <div class="xl"><span>${esc(fmtD(pts[0].t))}</span><span>${esc(fmtD(pts[pts.length-1].t))}</span></div>`}
+function colChart(groups,series,fmt){const mx=niceMax(Math.max(0,...groups.flatMap(g=>g.vals)));let n=0;
+ return`<div class="cc">${[0,.5,1].filter(f=>fmt!==intf||Number.isInteger(mx*f)).map(f=>`<div class="gl ${f?'':'z'}" style="bottom:${f*100}%"><span>${esc(fmt(mx*f))}</span></div>`).join('')}${groups.map(g=>`<div class="grp">${g.vals.map((v,k)=>`<div class="col${v?'':' zero'}" style="height:${v/mx*100}%;--c:${series[k].c};--i:${n++}" data-tip="${esc(g.label+' · '+series[k].name+': '+series[k].f(v))}"></div>`).join('')}</div>`).join('')}</div>
+ <div class="cx">${groups.map(g=>`<span title="${esc(g.label)}">${esc(g.short||g.label)}</span>`).join('')}</div>${series.length>1?`<div class="lg">${series.map(x=>`<span style="--c:${x.c}">${esc(x.name)}</span>`).join('')}</div>`:''}`}
+function stackBar(parts,fmt){const tot=parts.reduce((a,p)=>a+p.v,0)||1;
+ return`<div class="stk">${parts.map(p=>`<i style="width:${p.v/tot*100}%;--c:${p.c}" data-tip="${esc(p.name+': '+fmt(p.v)+' ('+Math.round(p.v/tot*100)+'%)')}"></i>`).join('')}</div>
+ <div class="lg">${parts.map(p=>`<span style="--c:${p.c}">${esc(p.name)} <b>${esc(fmt(p.v))}</b></span>`).join('')}</div>`}
+function foldTop(entries,k=6){const s=[...entries].sort((a,b)=>b[1]-a[1]),top=s.slice(0,k).map(([n,v],i)=>({name:n,v,c:SER[i]})),rest=s.slice(k).reduce((a,x)=>a+x[1],0);if(rest>0)top.push({name:'Other',v:rest,c:'var(--sother)'});return top}
+function membersViz(){const ms=D.members,act=ms.filter(m=>m.team!=='Alumni'),alum=ms.length-act.length;if(!act.length)return'';
+ const order=['E-board','Consultant','Analyst','New cohort'],byG=order.map(g=>[g,act.filter(m=>m.team===g)]).filter(x=>x[1].length),other=act.filter(m=>!order.includes(m.team));
+ if(other.length)byG.push(['No group',other]);const col=g=>GRPC[g]||'var(--sother)';let i=0;
+ const yrs=['Freshman','Sophomore','Junior','Senior','Grad'].map(y=>[y,act.filter(m=>m.year===y).length]),ym=Math.max(1,...yrs.map(y=>y[1])),noY=act.filter(m=>!m.year).length;
+ const dated=ms.filter(m=>m.createdAt).sort((a,b)=>String(a.createdAt).localeCompare(String(b.createdAt))),cum={};dated.forEach((m,k)=>{cum[String(m.createdAt).slice(0,10)]=k+1});
+ const pts=Object.entries(cum).map(([t,y])=>({t,y}));
+ return`<div class="grid2" style="margin-bottom:28px"><div class="card"><h2>Membership</h2><p style="margin:0"><b class="bignum">${act.length}</b> <span class="meta">active member${act.length===1?'':'s'}${alum?` · ${alum} alumni`:''}</span></p>
+ <div class="units" role="img" aria-label="${esc(byG.map(([g,l])=>g+' '+l.length).join(', '))}">${byG.flatMap(([g,l])=>l.map(m=>`<i style="--c:${col(g)};--i:${i++}" data-tip="${esc(m.name+' · '+g+(m.role?' · '+m.role:''))}"></i>`)).join('')}</div>
+ <div class="lg">${byG.map(([g,l])=>`<span style="--c:${col(g)}">${esc(g)} <b>${l.length}</b></span>`).join('')}</div></div>
+ <div class="card"><h2>By year</h2>${yrs.map(([y,n])=>`<div class="brow" data-tip="${esc(y+': '+n)}"><div class="l"><span>${y}</span><span>${n}</span></div><div class="bar"><i style="width:${n/ym*100}%"></i></div></div>`).join('')}${noY?`<p class="meta">${noY} without a year set</p>`:''}</div></div>
+ ${pts.length>=2?`<div class="card" style="margin-bottom:28px"><h2>Growth</h2><p class="meta" style="margin:-6px 0 0">Members added to the hub over time</p>${lineChart(pts,intf,p=>fmtD(p.t)+': '+p.y+' members')}${tableView(['Date','Members'],pts.map(p=>[fmtD(p.t),p.y]))}</div>`:''}`}
+function financeViz(){const gen=D.finance.filter(f=>!f.fund&&real(f)&&(f.type==='Income'||isSTC(f))&&f.date).sort((a,b)=>a.date.localeCompare(b.date));
+ const day={};gen.forEach(f=>{day[f.date]=(day[f.date]||0)+(f.type==='Income'?1:-1)*num(f.amount)});let run=0;const pts=Object.keys(day).sort().map(t=>({t,y:run+=day[t]}));
+ const now=new Date(),months=[...Array(6)].map((_,k)=>{const d=new Date(now.getFullYear(),now.getMonth()-5+k,1);return iso(d).slice(0,7)});
+ const mo=months.map(m=>{const r=gen.filter(f=>f.date.startsWith(m));return{label:pd(m+'-01').toLocaleDateString('en-US',{month:'short',year:'numeric'}),short:pd(m+'-01').toLocaleDateString('en-US',{month:'short'}),vals:[r.filter(f=>f.type==='Income').reduce((a,f)=>a+num(f.amount),0),r.filter(f=>f.type!=='Income').reduce((a,f)=>a+num(f.amount),0)]}});
+ const st=settings(),bl={};D.budget.filter(b=>!st.semester||!b.semester||b.semester===st.semester).forEach(b=>{const c=b.category||'Uncategorized';bl[c]=(bl[c]||0)+num(b.amount)});const alloc=foldTop(Object.entries(bl).filter(x=>x[1]>0));
+ const hasMo=mo.some(m=>m.vals[0]||m.vals[1]);if(pts.length<2&&!hasMo&&!alloc.length)return'';
+ return`<div class="grid2" style="margin-bottom:20px"><div class="card"><h2>General funds over time</h2>${pts.length>=2?lineChart(pts,kmoney,p=>fmtD(p.t)+': '+money(p.y))+tableView(['Date','Balance'],pts.map(p=>[fmtD(p.t),money(p.y)])):'<p class="meta">Appears once there are entries on two different dates.</p>'}</div>
+ <div class="card"><h2>Money in and out</h2><p class="meta" style="margin:-6px 0 0">General funds, last 6 months</p>${hasMo?colChart(mo,[{name:'In',c:'var(--s1)',f:money},{name:'Out',c:'var(--s2)',f:money}],kmoney)+tableView(['Month','In','Out'],mo.map(m=>[m.label,money(m.vals[0]),money(m.vals[1])])):'<p class="meta">No income or expenses in the last 6 months.</p>'}</div></div>
+ ${alloc.length?`<div class="card" style="margin-bottom:34px"><h2>Budget allocation</h2><p class="meta" style="margin:-6px 0 0">${esc(st.semester||'All budget lines')} · ${money(alloc.reduce((a,p)=>a+p.v,0))} planned</p>${stackBar(alloc,money)}${tableView(['Category','Budgeted'],alloc.map(p=>[p.name,money(p.v)]))}</div>`:''}`}
+function attendViz(){const tr=D.events.filter(e=>(AT[e.id]||[]).length||num(e.actual)).sort((a,b)=>(a.date||'').localeCompare(b.date||'')).slice(-12);if(tr.length<2)return'';
+ const g=tr.map(e=>({label:(e.name||'Event')+' · '+fmtD(e.date),short:fmtD(e.date),vals:[num(e.actual)||(AT[e.id]||[]).length]}));
+ return`<div class="card sec"><h2>Turnout by event</h2><p class="meta" style="margin:-6px 0 0">Last ${tr.length} events with attendance</p>${colChart(g,[{name:'Attended',c:'var(--g)',f:v=>v+' people'}],intf)}${tableView(['Event','Attended'],g.map(x=>[x.label,x.vals[0]]))}</div>`}
+const TIP=document.createElement('div');TIP.className='tip';TIP.setAttribute('role','tooltip');document.body.append(TIP);
+const tipAt=e=>{const w=TIP.offsetWidth,h=TIP.offsetHeight,x=Math.max(8,Math.min(innerWidth-w-8,e.clientX+14)),y=e.clientY+18+h>innerHeight?e.clientY-h-12:e.clientY+18;TIP.style.transform=`translate(${x}px,${y}px)`};
+document.addEventListener('pointerover',e=>{const t=e.target.closest&&e.target.closest('[data-tip]');if(!t){TIP.classList.remove('on');return}TIP.textContent=t.dataset.tip;tipAt(e);TIP.classList.add('on')});
+document.addEventListener('pointerout',e=>{if(!e.relatedTarget)TIP.classList.remove('on')});
+document.addEventListener('pointermove',e=>{if(!TIP.classList.contains('on'))return;const w=TIP.offsetWidth,h=TIP.offsetHeight,x=Math.max(8,Math.min(innerWidth-w-8,e.clientX+14)),y=e.clientY+18+h>innerHeight?e.clientY-h-12:e.clientY+18;TIP.style.transform=`translate(${x}px,${y}px)`});
+document.addEventListener('scroll',()=>TIP.classList.remove('on'),true);
 
 /* ---------- attendance ---------- */
 let atTimer=null,atPend=null;
@@ -515,7 +656,7 @@ function attView(){const u=U('attendance'),evs=[...D.events].filter(e=>e.status!
  <p style="margin:0 0 10px"><b>${pres.size}</b> of ${ms.length} present${canWrite?' · tap a name to check in':''}</p>
  <div class="mem">${ms.map(m=>`<button data-act="att" data-id="${esc(m.id)}" aria-pressed="${pres.has(m.id)}" ${canWrite?'':'disabled'}>${esc(m.name)}<br><span style="font-size:13px;opacity:.75">${esc(m.team||'')}</span></button>`).join('')}</div></div>
  <div class="card"><h2>Engagement</h2><p class="meta" style="margin-top:-6px">Across ${tracked.length} event${tracked.length===1?'':'s'} with attendance taken</p>
- ${board.map(x=>`<div class="brow"><div class="l"><span>${esc(x.m.name)}</span><span>${x.n} of ${tracked.length}</span></div><div class="bar"><i style="width:${tracked.length?x.n/tracked.length*100:0}%"></i></div></div>`).join('')}</div></div>`}</div></section>`}
+ ${board.map(x=>`<div class="brow"><div class="l"><span>${esc(x.m.name)}</span><span>${x.n} of ${tracked.length}</span></div><div class="bar"><i style="width:${tracked.length?x.n/tracked.length*100:0}%"></i></div></div>`).join('')}</div></div>${attendViz()}`}</div></section>`}
 
 
 /* ---------- tasks ---------- */
@@ -858,7 +999,7 @@ function navHTML(){const ot=D.tasks.filter(t=>!tDone(t)),og=D.goals.filter(g=>!/
  return NAV.filter(([k])=>k!=='access'||isAdmin()).map(([k,l])=>{const n=late[k]?late[k]:cnt[k]??(D[k]?D[k].length:'');return`<a href="#${k}" class="${view===k||view.startsWith(k.slice(0,-1)+'-')||(k==='handoff'&&view.startsWith('role-'))||(k==='goals'&&view==='report')?'on':''}" ${view===k?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[k]}"/></svg><span>${l}</span>${k!=='dashboard'&&k!=='attendance'&&k!=='access'&&n!==''&&n!==0?`<b class="${late[k]?'late':''}">${n}</b>`:''}</a>`}).join('')}
 let rq=0;function render(){if(painting){needRender=true;return}cancelAnimationFrame(rq);rq=requestAnimationFrame(doRender)}
 let entering=false,enterT=null,mtok=0;const RM=matchMedia('(prefers-reduced-motion: reduce)');
-function countUp(root){if(RM.matches)return;root.querySelectorAll('.kpi b,.mini b').forEach(el=>{const t=el.textContent,mm=t.match(/^([−-]?\$?)(\d[\d,]*(?:\.\d+)?)(.*)$/);if(!mm)return;
+function countUp(root){if(RM.matches)return;root.querySelectorAll('.kpi b,.mini b,.bignum').forEach(el=>{const t=el.textContent,mm=t.match(/^([−-]?\$?)(\d[\d,]*(?:\.\d+)?)(.*)$/);if(!mm)return;
  const pre=mm[1],raw=mm[2],suf=mm[3],dec=(raw.split('.')[1]||'').length,target=parseFloat(raw.replace(/,/g,''));if(!target)return;
  const fmt=v=>pre+(raw.includes(',')||pre.includes('$')?v.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec}):v.toFixed(dec))+suf,t0=performance.now(),dur=800;
  const step=n=>{if(!el.isConnected)return;const p=Math.min(1,(n-t0)/dur);if(p<1){el.textContent=fmt(target*(1-Math.pow(1-p,3)));requestAnimationFrame(step)}else el.textContent=t};
@@ -906,6 +1047,8 @@ document.addEventListener('click',async e=>{const t=e.target.closest('[data-act]
  else if(a==='calnav'){const u=U('events'),d=+t.dataset.d;if(!d)u.month='';else{const b=u.month?pd(u.month+'-01'):new Date();b.setDate(1);b.setMonth(b.getMonth()+d);u.month=iso(b).slice(0,7)}render()}
  else if(a==='avmode'){U('members').av=t.dataset.v;render()}
  else if(a==='avteam'){U('members').at=t.dataset.v;render()}
+ else if(a==='avpick'){const u=U('members');if(!u.pp)u.pp=new Set();const id=t.dataset.id;u.pp.has(id)?u.pp.delete(id):u.pp.add(id);render()}
+ else if(a==='avset'){const u=U('members'),v=t.dataset.v,ms=D.members.filter(m=>m.team!=='Alumni');u.pp=new Set(v==='all'?ms.map(m=>m.id):v==='none'?[]:v==='me'?[myMem()].filter(Boolean):ms.filter(m=>m.team===v).map(m=>m.id));render()}
  else if(a==='checklist'){const ev=D.events.find(x=>x.id===t.dataset.id);if(!ev||!guard())return;if(!ev.date){toast('Give the event a date first.');return}
   const L=TPL[ev.type]||TPL._,have=new Set(D.tasks.filter(x=>x.for==='ev:'+ev.id).map(x=>x.task)),add=L.filter(x=>!have.has(x[0]));
   if(!add.length){toast('This event already has every checklist task.');return}
@@ -932,11 +1075,14 @@ const uEmail=u=>String(u||'').trim().toLowerCase()+UDOM;
 const okUser=u=>/^[a-z0-9._-]{2,30}$/.test(String(u||'').trim().toLowerCase());
 const err=msg=>Object.assign(new Error(msg),{msg});
 function authMsg(e){const c=(e&&e.code)||'';return/wrong-password|user-not-found|invalid-credential|invalid-login|invalid-email/.test(c)?'That username and passcode don’t match.':c==='auth/too-many-requests'?'Too many tries. Wait a few minutes and try again.':c==='auth/network-request-failed'?'Can’t reach the server. Check your connection.':c==='auth/weak-password'?'Passcodes need at least 6 characters.':c==='auth/email-already-in-use'?'That username already has a login. If it belonged to someone who was removed, delete it in the Firebase console first.':c==='auth/requires-recent-login'?'Sign out and back in, then try again.':'Something went wrong ('+(c||'unknown')+'). Try again.'}
-function showLogin(msg){$('#login').hidden=false;$('#lerr').textContent=msg||'';setTimeout(()=>$('#lu').focus(),30)}
+const BOOT_T=performance.now();let bootTimer=null;
+function bootOn(msg){clearTimeout(bootTimer);const b=$('#boot');$('#bootmsg').textContent=msg||'Loading the hub';b.hidden=false;void b.offsetWidth;b.classList.remove('gone')}
+function bootOff(){const b=$('#boot');if(!b||b.hidden)return;clearTimeout(bootTimer);bootTimer=setTimeout(()=>{b.classList.add('gone');bootTimer=setTimeout(()=>{b.hidden=true;if(!$('#login').hidden)$('#login').querySelectorAll('.asm').forEach(x=>{x.classList.remove('once');void x.offsetWidth;x.classList.add('once')})},420)},Math.max(0,1700-(performance.now()-BOOT_T)))}
+function showLogin(msg){bootOff();$('#login').hidden=false;$('#lerr').textContent=msg||'';setTimeout(()=>$('#lu').focus(),30)}
 $('#lform').addEventListener('submit',async e=>{e.preventDefault();const u=$('#lu').value,p=$('#lp').value,b=$('#lbtn');$('#lerr').textContent='';
  if(!auth){$('#lerr').textContent=setupProblem()||'The hub couldn’t start. Reload the page and try again.';return}
  if(!okUser(u)){$('#lerr').textContent='Usernames use letters, numbers, dots, dashes or underscores.';return}if(!p){$('#lerr').textContent='Enter your passcode.';return}
- b.disabled=true;b.textContent='Signing in…';try{await auth.signInWithEmailAndPassword(uEmail(u),p)}catch(x){$('#lerr').textContent=authMsg(x)}b.disabled=false;b.textContent='Sign in'});
+ b.disabled=true;b.textContent='Signing in…';bootOn('Signing in');try{await auth.signInWithEmailAndPassword(uEmail(u),p)}catch(x){bootOff();$('#lerr').textContent=authMsg(x)}b.disabled=false;b.textContent='Sign in'});
 const whoHTML=()=>`<div><b>${esc(ACC.username||'')}</b>${isAdmin()?' · admin':''}</div><div style="margin-top:6px"><button class="lnk" data-act="chpass">Change passcode</button> · <button class="lnk" data-act="signout">Sign out</button></div>`;
 async function addUser(o){const u=String(o.username||'').trim().toLowerCase();
  if(!okUser(u))throw err('Usernames are 2–30 characters: letters, numbers, dots, dashes or underscores.');
@@ -972,17 +1118,17 @@ async function init(){route();
   let t=null,bad=false;try{t=await fs.collection('team').doc(u.uid).get()}catch(e){bad=true}
   if(!t||!t.exists){loginMsg=bad?'Couldn’t confirm your access. Check your connection and try again.':'This login isn’t on the e-board list anymore. Ask a hub admin.';await auth.signOut();return}
   ACC={uid:u.uid,...t.data()};if(ACC.member){ME=ACC.member;try{localStorage.setItem('stc-me',ME)}catch(e){}}
-  $('#login').hidden=true;$('#who').innerHTML=whoHTML();started=true;db=fs;canWrite=true;startData()})}
+  $('#login').hidden=true;$('#bootmsg').textContent='Loading club data';$('#who').innerHTML=whoHTML();started=true;db=fs;canWrite=true;startData()})}
 function startData(){
  const timer=setTimeout(()=>{if(!loaded)banner('Can’t reach the club data yet. Check your connection; this page will fill in once it connects.')},10000);
  const got=new Set(),need=COLLS.length+2,M1={includeMetadataChanges:true};
- const done=(k,s)=>{if(!s.metadata.fromCache)got.add(k);if(got.size>=need&&!loaded){loaded=true;entering=true;clearTimeout(timer);banner()}render()};
- const fail=e=>{clearTimeout(timer);loaded=true;banner(e&&e.code==='permission-denied'?'Your access to the hub was removed. Sign out and ask a hub admin.':'Some club data couldn’t be loaded. Reload the page to try again.');render()};
+ const done=(k,s)=>{if(!s.metadata.fromCache)got.add(k);if(got.size>=need&&!loaded){loaded=true;entering=true;clearTimeout(timer);banner();bootOff()}render()};
+ const fail=e=>{clearTimeout(timer);loaded=true;bootOff();banner(e&&e.code==='permission-denied'?'Your access to the hub was removed. Sign out and ask a hub admin.':'Some club data couldn’t be loaded. Reload the page to try again.');render()};
  COLLS.forEach(c=>db.collection(c).onSnapshot(M1,s=>{D[c]=s.docs.map(d=>({...d.data(),id:d.id}));done(c,s);if(c==='recur'||c==='tasks')genSoon()},fail));
  db.collection('availability').onSnapshot(M1,s=>{s.docs.forEach(d=>{if(!(avPend&&d.id===avMem))AV[d.id]=(d.data().slots||[]).map(String)});done('av',s)},fail);
  db.collection('attendance').onSnapshot(M1,s=>{s.docs.forEach(d=>{if(atPend!==d.id)AT[d.id]=(d.data().present||[]).map(String)});done('at',s)},fail);
  db.collection('team').onSnapshot(s=>{D.team=s.docs.map(d=>({...d.data(),id:d.id}));const me=D.team.find(x=>x.id===ACC.uid);if(me){ACC={...ACC,...me};$('#who').innerHTML=whoHTML()}render()},()=>{});
- setTimeout(()=>{if(!loaded&&got.size){loaded=true;entering=true;banner();render()}},4000);
+ setTimeout(()=>{if(!loaded&&got.size){loaded=true;entering=true;banner();bootOff();render()}},4000);
 }
 init();
 }
